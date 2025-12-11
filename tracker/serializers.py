@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth.models import User
-
+from datetime import date
 class RegisterSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
@@ -25,10 +25,15 @@ class FitnessGoalSerializer(serializers.ModelSerializer):
 from .models import ActivityLog
 
 class ActivityLogSerializer(serializers.ModelSerializer):
+    date = serializers.DateField(required=True)
     class Meta:
         model = ActivityLog
         fields = '__all__'
         read_only_fields = ['user']
+    def validate_date(self, value):
+        if value > date.today():
+            raise serializers.ValidationError("Future dates are not allowed.")
+        return value
         
 from .models import UserProfile
 

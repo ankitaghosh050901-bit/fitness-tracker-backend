@@ -24,7 +24,7 @@ class ActivityLog(models.Model):
     steps = models.IntegerField()
     calories_burned = models.IntegerField()
     duration = models.IntegerField(help_text="Duration in minutes")
-    date = models.DateField(auto_now_add=True)
+    date = models.DateField() 
 
     def __str__(self):
         return f"{self.user.username} - {self.activity_type}"
